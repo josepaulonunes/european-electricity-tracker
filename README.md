@@ -1,5 +1,7 @@
 # European Electricity Tracker
 
+[![On GitHub's Eye View](https://img.shields.io/badge/on-GitHub's_Eye_View-39d0ff)](https://johnnythetank.github.io/githubs-eye-view/#layers=europe-wind-solar-share)
+
 Day-ahead electricity prices for 26 European markets, with a closer look at Portugal. Everything updates by itself every afternoon, as soon as tomorrow's prices are out.
 
 **Live app:** [european-electricity-tracker.streamlit.app](https://european-electricity-tracker.streamlit.app/)
