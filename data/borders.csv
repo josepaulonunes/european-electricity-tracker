@@ -1,0 +1,290 @@
+border,year,same_price
+Portugal / Spain,2019,96.0
+Portugal / Spain,2020,97.1
+Portugal / Spain,2021,97.7
+Portugal / Spain,2022,97.4
+Portugal / Spain,2023,95.0
+Portugal / Spain,2024,95.2
+Portugal / Spain,2025,91.0
+Portugal / Spain,2026,90.3
+Spain / France,2019,24.8
+Spain / France,2020,43.6
+Spain / France,2021,36.4
+Spain / France,2022,27.3
+Spain / France,2023,34.3
+Spain / France,2024,34.9
+Spain / France,2025,38.7
+Spain / France,2026,31.2
+France / Belgium,2019,60.5
+France / Belgium,2020,65.3
+France / Belgium,2021,59.8
+France / Belgium,2022,40.0
+France / Belgium,2023,54.0
+France / Belgium,2024,30.0
+France / Belgium,2025,20.9
+France / Belgium,2026,24.3
+France / Germany,2019,51.8
+France / Germany,2020,56.7
+France / Germany,2021,54.3
+France / Germany,2022,38.7
+France / Germany,2023,46.4
+France / Germany,2024,25.0
+France / Germany,2025,17.3
+France / Germany,2026,18.5
+France / Switzerland,2019,27.1
+France / Switzerland,2020,25.1
+France / Switzerland,2021,14.8
+France / Switzerland,2022,5.1
+France / Switzerland,2023,9.1
+France / Switzerland,2024,5.6
+France / Switzerland,2025,2.7
+France / Switzerland,2026,3.3
+France / Italy (North),2019,16.6
+France / Italy (North),2020,42.4
+France / Italy (North),2021,33.2
+France / Italy (North),2022,38.8
+France / Italy (North),2023,17.5
+France / Italy (North),2024,4.0
+France / Italy (North),2025,3.8
+France / Italy (North),2026,7.0
+Belgium / Netherlands,2019,57.9
+Belgium / Netherlands,2020,65.4
+Belgium / Netherlands,2021,58.0
+Belgium / Netherlands,2022,43.6
+Belgium / Netherlands,2023,52.5
+Belgium / Netherlands,2024,32.9
+Belgium / Netherlands,2025,31.7
+Belgium / Netherlands,2026,33.7
+Belgium / Germany,2019,52.7
+Belgium / Germany,2020,58.1
+Belgium / Germany,2021,55.9
+Belgium / Germany,2022,42.0
+Belgium / Germany,2023,50.9
+Belgium / Germany,2024,30.0
+Belgium / Germany,2025,24.5
+Belgium / Germany,2026,24.9
+Netherlands / Germany,2019,63.7
+Netherlands / Germany,2020,64.9
+Netherlands / Germany,2021,61.0
+Netherlands / Germany,2022,46.3
+Netherlands / Germany,2023,58.1
+Netherlands / Germany,2024,41.2
+Netherlands / Germany,2025,31.0
+Netherlands / Germany,2026,32.7
+Germany / Austria,2019,72.0
+Germany / Austria,2020,69.3
+Germany / Austria,2021,61.8
+Germany / Austria,2022,40.9
+Germany / Austria,2023,46.8
+Germany / Austria,2024,28.5
+Germany / Austria,2025,22.6
+Germany / Austria,2026,16.9
+Germany / Switzerland,2019,22.9
+Germany / Switzerland,2020,24.5
+Germany / Switzerland,2021,12.4
+Germany / Switzerland,2022,3.2
+Germany / Switzerland,2023,8.6
+Germany / Switzerland,2024,8.2
+Germany / Switzerland,2025,7.4
+Germany / Switzerland,2026,6.0
+Germany / Czechia,2019,26.6
+Germany / Czechia,2020,24.6
+Germany / Czechia,2021,53.3
+Germany / Czechia,2022,54.3
+Germany / Czechia,2023,52.2
+Germany / Czechia,2024,40.1
+Germany / Czechia,2025,32.9
+Germany / Czechia,2026,21.7
+Germany / Poland,2020,3.2
+Germany / Poland,2021,20.1
+Germany / Poland,2022,9.1
+Germany / Poland,2023,23.0
+Germany / Poland,2024,19.8
+Germany / Poland,2025,23.2
+Germany / Poland,2026,16.2
+Germany / Denmark (West),2019,70.6
+Germany / Denmark (West),2020,57.5
+Germany / Denmark (West),2021,71.6
+Germany / Denmark (West),2022,68.2
+Germany / Denmark (West),2023,67.0
+Germany / Denmark (West),2024,61.0
+Germany / Denmark (West),2025,55.6
+Germany / Denmark (West),2026,53.5
+Austria / Switzerland,2019,25.4
+Austria / Switzerland,2020,30.0
+Austria / Switzerland,2021,14.2
+Austria / Switzerland,2022,4.1
+Austria / Switzerland,2023,9.6
+Austria / Switzerland,2024,8.7
+Austria / Switzerland,2025,10.1
+Austria / Switzerland,2026,7.8
+Austria / Czechia,2019,27.7
+Austria / Czechia,2020,26.6
+Austria / Czechia,2021,41.9
+Austria / Czechia,2022,47.8
+Austria / Czechia,2023,53.4
+Austria / Czechia,2024,32.7
+Austria / Czechia,2025,28.0
+Austria / Czechia,2026,23.1
+Austria / Hungary,2019,13.9
+Austria / Hungary,2020,17.6
+Austria / Hungary,2021,38.9
+Austria / Hungary,2022,48.7
+Austria / Hungary,2023,50.0
+Austria / Hungary,2024,34.0
+Austria / Hungary,2025,36.1
+Austria / Hungary,2026,30.0
+Austria / Slovenia,2019,46.5
+Austria / Slovenia,2020,58.2
+Austria / Slovenia,2021,67.4
+Austria / Slovenia,2022,52.1
+Austria / Slovenia,2023,56.7
+Austria / Slovenia,2024,42.3
+Austria / Slovenia,2025,41.4
+Austria / Slovenia,2026,35.9
+Austria / Italy (North),2019,14.0
+Austria / Italy (North),2020,39.0
+Austria / Italy (North),2021,25.1
+Austria / Italy (North),2022,19.4
+Austria / Italy (North),2023,13.3
+Austria / Italy (North),2024,8.4
+Austria / Italy (North),2025,13.7
+Austria / Italy (North),2026,11.3
+Switzerland / Italy (North),2019,9.1
+Switzerland / Italy (North),2020,22.9
+Switzerland / Italy (North),2021,10.1
+Switzerland / Italy (North),2022,4.3
+Switzerland / Italy (North),2023,6.0
+Switzerland / Italy (North),2024,3.3
+Switzerland / Italy (North),2025,8.9
+Switzerland / Italy (North),2026,5.8
+Italy (North) / Slovenia,2019,51.0
+Italy (North) / Slovenia,2020,71.4
+Italy (North) / Slovenia,2021,47.7
+Italy (North) / Slovenia,2022,36.5
+Italy (North) / Slovenia,2023,19.1
+Italy (North) / Slovenia,2024,17.2
+Italy (North) / Slovenia,2025,21.0
+Italy (North) / Slovenia,2026,16.0
+Slovenia / Croatia,2019,98.1
+Slovenia / Croatia,2020,96.6
+Slovenia / Croatia,2021,99.5
+Slovenia / Croatia,2022,73.1
+Slovenia / Croatia,2023,63.4
+Slovenia / Croatia,2024,54.5
+Slovenia / Croatia,2025,60.6
+Slovenia / Croatia,2026,52.9
+Slovenia / Hungary,2019,18.2
+Slovenia / Hungary,2020,21.7
+Slovenia / Hungary,2021,32.3
+Slovenia / Hungary,2022,46.3
+Slovenia / Hungary,2023,49.7
+Slovenia / Hungary,2024,32.5
+Slovenia / Hungary,2025,34.5
+Slovenia / Hungary,2026,29.3
+Croatia / Hungary,2019,18.2
+Croatia / Hungary,2020,21.8
+Croatia / Hungary,2021,32.3
+Croatia / Hungary,2022,47.8
+Croatia / Hungary,2023,53.1
+Croatia / Hungary,2024,34.1
+Croatia / Hungary,2025,39.1
+Croatia / Hungary,2026,33.0
+Czechia / Slovakia,2019,89.3
+Czechia / Slovakia,2020,95.4
+Czechia / Slovakia,2021,93.4
+Czechia / Slovakia,2022,55.7
+Czechia / Slovakia,2023,56.2
+Czechia / Slovakia,2024,39.1
+Czechia / Slovakia,2025,40.9
+Czechia / Slovakia,2026,32.9
+Czechia / Poland,2020,5.0
+Czechia / Poland,2021,23.4
+Czechia / Poland,2022,12.6
+Czechia / Poland,2023,26.1
+Czechia / Poland,2024,23.5
+Czechia / Poland,2025,33.8
+Czechia / Poland,2026,30.1
+Poland / Slovakia,2020,5.2
+Poland / Slovakia,2021,23.4
+Poland / Slovakia,2022,10.2
+Poland / Slovakia,2023,24.4
+Poland / Slovakia,2024,18.2
+Poland / Slovakia,2025,24.3
+Poland / Slovakia,2026,19.4
+Slovakia / Hungary,2019,40.0
+Slovakia / Hungary,2020,50.1
+Slovakia / Hungary,2021,69.5
+Slovakia / Hungary,2022,60.2
+Slovakia / Hungary,2023,67.6
+Slovakia / Hungary,2024,50.2
+Slovakia / Hungary,2025,49.8
+Slovakia / Hungary,2026,39.7
+Hungary / Romania,2022,66.6
+Hungary / Romania,2023,68.6
+Hungary / Romania,2024,55.0
+Hungary / Romania,2025,60.8
+Hungary / Romania,2026,55.5
+Romania / Bulgaria,2023,97.2
+Romania / Bulgaria,2024,94.8
+Romania / Bulgaria,2025,95.0
+Romania / Bulgaria,2026,73.0
+Bulgaria / Greece,2023,59.9
+Bulgaria / Greece,2024,74.7
+Bulgaria / Greece,2025,77.9
+Bulgaria / Greece,2026,61.5
+Poland / Lithuania,2020,22.2
+Poland / Lithuania,2021,36.8
+Poland / Lithuania,2022,26.1
+Poland / Lithuania,2023,27.1
+Poland / Lithuania,2024,34.9
+Poland / Lithuania,2025,20.0
+Poland / Lithuania,2026,8.9
+Lithuania / Latvia,2019,97.6
+Lithuania / Latvia,2020,98.4
+Lithuania / Latvia,2021,93.4
+Lithuania / Latvia,2022,96.5
+Lithuania / Latvia,2023,98.3
+Lithuania / Latvia,2024,99.3
+Lithuania / Latvia,2025,98.1
+Lithuania / Latvia,2026,90.3
+Latvia / Estonia,2019,94.5
+Latvia / Estonia,2020,95.6
+Latvia / Estonia,2021,94.8
+Latvia / Estonia,2022,75.3
+Latvia / Estonia,2023,93.2
+Latvia / Estonia,2024,97.3
+Latvia / Estonia,2025,80.4
+Latvia / Estonia,2026,58.8
+Estonia / Finland,2019,89.1
+Estonia / Finland,2020,68.2
+Estonia / Finland,2021,60.5
+Estonia / Finland,2022,62.4
+Estonia / Finland,2023,47.4
+Estonia / Finland,2024,35.3
+Estonia / Finland,2025,36.1
+Estonia / Finland,2026,55.3
+Finland / Sweden (Stockholm),2019,64.5
+Finland / Sweden (Stockholm),2020,57.6
+Finland / Sweden (Stockholm),2021,72.2
+Finland / Sweden (Stockholm),2022,57.9
+Finland / Sweden (Stockholm),2023,76.6
+Finland / Sweden (Stockholm),2024,56.3
+Finland / Sweden (Stockholm),2025,18.2
+Finland / Sweden (Stockholm),2026,18.2
+Sweden (Stockholm) / Norway (Oslo),2019,62.4
+Sweden (Stockholm) / Norway (Oslo),2020,39.7
+Sweden (Stockholm) / Norway (Oslo),2021,43.2
+Sweden (Stockholm) / Norway (Oslo),2022,24.0
+Sweden (Stockholm) / Norway (Oslo),2023,31.9
+Sweden (Stockholm) / Norway (Oslo),2024,37.4
+Sweden (Stockholm) / Norway (Oslo),2025,6.6
+Sweden (Stockholm) / Norway (Oslo),2026,8.3
+Sweden (Stockholm) / Denmark (West),2019,49.9
+Sweden (Stockholm) / Denmark (West),2020,49.2
+Sweden (Stockholm) / Denmark (West),2021,26.1
+Sweden (Stockholm) / Denmark (West),2022,25.5
+Sweden (Stockholm) / Denmark (West),2023,20.7
+Sweden (Stockholm) / Denmark (West),2024,18.3
+Sweden (Stockholm) / Denmark (West),2025,8.5
+Sweden (Stockholm) / Denmark (West),2026,6.0
