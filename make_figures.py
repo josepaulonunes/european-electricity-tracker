@@ -5,7 +5,6 @@ from matplotlib.colors import ListedColormap
 blue = "#0066cc"
 grey = "#9aa3ad"
 yearly = pd.read_csv("data/yearly.csv")
-borders = pd.read_csv("data/borders.csv")
 
 
 # No box around the chart, only a light grid
@@ -37,11 +36,7 @@ def change_chart(table, first_year, last_year, xlabel, file):
 negative = yearly.pivot(index="country", columns="year", values="negative_hours")
 change_chart(negative, 2025, 2026, "Hours with a negative price", "negative_hours.png")
 
-# 2. Neighbours with the same price, 2019 and 2026
-same_price = borders.pivot(index="border", columns="year", values="same_price")
-change_chart(same_price, 2019, 2026, "% of hours less than 1 €/MWh apart", "same_price.png")
-
-# 3. Solar capture rate since 2019: every country in grey, and three examples in colour
+# 2. Solar capture rate since 2019: every country in grey, and three examples in colour
 capture = yearly.pivot(index="year", columns="country", values="solar_capture_rate").dropna(axis=1, how="all")
 examples = {"Italy (North)": "#c94d2c", "Spain": "#b87f00", "Germany": blue}
 label_height = {"Italy (North)": 81, "Spain": 54.5, "Germany": 50.5}
@@ -62,7 +57,7 @@ fig.tight_layout()
 fig.savefig("figures/solar_capture.png", dpi=150)
 plt.close(fig)
 
-# 4. Card for the front page of my site: every market on 5 April 2026, in the colours of the app
+# 3. Card for the front page of my site: every market on 5 April 2026, in the colours of the app
 price_colours = ["#3f7cc4", "#fdf4d3", "#fbdd8f", "#f6b354", "#e67f3c", "#c94d2c", "#972820", "#5a1014"]
 prices = pd.read_csv("data/europe_prices.csv", index_col="time_utc")
 prices.index = pd.to_datetime(prices.index, utc=True).tz_convert("Europe/Brussels")
@@ -78,4 +73,4 @@ ax.set_xticks([0.5, 6.5, 12.5, 18.5], ["0:00", "6:00", "12:00", "18:00"], fontsi
 ax.set_title("One day in 26 power markets\nBlue means a price below zero", fontsize=15, loc="left")
 fig.tight_layout()
 fig.savefig("figures/card.png", dpi=150)
-print("Saved 4 charts in figures/")
+print("Saved 3 charts in figures/")

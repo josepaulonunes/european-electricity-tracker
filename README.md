@@ -1,70 +1,51 @@
 # European Electricity Tracker
 
-Hourly day-ahead electricity prices for 26 European markets since 2019, updated every afternoon with tomorrow's prices.
+Hourly electricity prices in 26 European markets since 2019, updated every day.
 
-**Live app:** [european-electricity-tracker.streamlit.app](https://european-electricity-tracker.streamlit.app/)
+[Live app](https://european-electricity-tracker.streamlit.app/) | [Project page](https://josepaulonunes.github.io/electricity-tracker/)
 
 ![Every market on 5 April 2026, hour by hour](figures/card.png)
 
-## Why I built this
-
-I started this while working at ERSE, Portugal's energy regulator, where the same topics kept coming up: negative prices, solar losing value, prices that swing more and more inside the day. I wanted to see how big these effects really are across Europe, using public data and my own code.
-
-## What's in the app
-
-* **One day:** every market and every hour in one table of colours, for any day since 2019.
-* **One country:** the latest prices hour by hour, how the average day changed over the years, and how wind and solar move the price.
-* **What changed:** any two years side by side, for negative hours, average price, the gap between cheap and expensive hours, the value of solar and how often neighbours share the same price.
+I started this while working at ERSE, the Portuguese energy regulator. Negative prices and the falling value of solar kept coming up, and I wanted to see how big they are across Europe.
 
 ## What I found
 
-All 2026 numbers go up to 21 December.
+The 2026 numbers go up to 21 December.
 
-**Negative prices moved south.** Adding up the 26 markets there were 829 negative hours in 2019, 7,744 in 2025 and 6,413 in 2026. The total fell, but Spain went from 555 to 725, Portugal from 200 to 581 and Greece from 115 to 522. In the Nordic and Baltic markets they fell from 1,847 to 539.
+**More hours below zero in the south, fewer in the north.** From 2025 to 2026 they went from 555 to 725 in Spain, from 200 to 581 in Portugal and from 115 to 522 in Greece. In the Nordic and Baltic markets they fell from 1,847 to 539.
 
-![Hours with a negative price, 2025 and 2026](figures/negative_hours.png)
+![Hours below zero in 2025 and 2026](figures/negative_hours.png)
 
-**Solar earns about half the average price.** In 2019 it earned 92% to 102% of it. In 2026 most countries are between 50% and 63%, because all solar panels produce at the same hours. Northern Italy is the main exception, at 81%.
+**Solar earns a little more than half the average price.** In 2019 it earned 92% to 102%. In 2026 it is 50% to 63% in most countries. Northern Italy (81%) and Finland (72%) are higher.
 
-![Solar capture rate since 2019](figures/solar_capture.png)
+![What solar earns, 2019 to 2026](figures/solar_capture.png)
 
-**Neighbours share a price less often.** In 2019 the typical pair of neighbours was less than 1 €/MWh apart in 51% of the hours. In 2026 it is 25%. Portugal and Spain, and Lithuania and Latvia, still share a price about 90% of the time.
+**Prices swing more inside the day.** In the typical country, the gap between the 4 most expensive and the 4 cheapest hours went from 24 to 121 €/MWh since 2019.
 
-![Hours with the same price as the neighbour, 2019 and 2026](figures/same_price.png)
+## Do they hold?
 
-## Data
+I tested each one in a second way, in notebook 06.
 
-Everything comes from the **ENTSO-E Transparency Platform**, through the `entsoe-py` package: prices for 26 bidding zones, and solar, wind and consumption for the 15 largest.
-
-* Countries with several market zones are shown with one of them: Northern Italy, Western Denmark (DK1), Stockholm (SE3) and Oslo (NO1). Germany includes Luxembourg.
-* ENTSO-E has the first years of Poland, Romania and Bulgaria in local currency, so I leave out Poland before 20 November 2019, Romania before 18 June 2021 and Bulgaria before 22 January 2022. A year only counts when at least 95% of its hours have a price.
-* Solar needs data on at least 95% of the days of the year. Dutch solar is left out because ENTSO-E only has a small part of it.
-
-## How it works
-
-1. `update_europe.py` downloads the newest prices and production.
-2. `build_tables.py` turns them into three small files: `latest_day.csv`, `yearly.csv` and `borders.csv`.
-3. GitHub Actions runs both every afternoon and commits the new data.
-4. `app.py` is the Streamlit app. The page on my site reads `latest_day.csv` directly.
-5. `make_figures.py` makes the charts in this README.
-
-The notebooks show how the project grew. 01 to 04 are the first version, only about Portugal, with data from REN and OMIE up to December 2026. They include a regression of the hourly price on wind and solar. 05 to 08 are the extension to Europe. Some of their numbers for Poland, Romania and Bulgaria before 2022 are in local currency, which I only noticed later and fixed in the scripts above.
+- **Hours below zero:** in the south most are only just below zero. Counting only prices below -1 €/MWh, Portugal and Greece still go up, but Spain goes down, from 267 to 212. The fall in the north holds.
+- **Solar:** part of it is the season, because solar produces more in the cheaper months. Against the average of the same month it still earns only 53% to 66% in most countries.
+- **Gap:** prices are higher now, but the gap also grew as a share of the price, from 57% to 97%.
+- **Data:** until September 2025 the Portuguese prices are equal to the ones from REN, hour by hour.
 
 ## Limits
 
-* Since October 2025 the market uses 15-minute prices. I average them into hours, so the latest negative hours are a bit undercounted, and two neighbours share a price a bit less often than before. Most of that fall came earlier: it was already 34% in 2024.
-* The gap inside the day is the average of the 4 most expensive hours minus the average of the 4 cheapest. It uses wholesale prices, before grid fees and taxes.
-* The solar capture rate uses market prices only, without subsidies or contracts.
+- Italy, Denmark, Sweden and Norway have several market zones, and I use one of each.
+- Since October 2025 the market has 15-minute prices. I average them into hours, which hides some negative ones.
+- Poland, Romania and Bulgaria start later, because their first years are in local currency.
+- What solar earns does not include subsidies or contracts.
 
-## Run it yourself
+## Files
 
-```
-pip install -r requirements.txt
-streamlit run app.py
-```
+    update_europe.py    downloads what is missing from ENTSO-E, twice a day with GitHub Actions
+    build_tables.py     makes the yearly table and the latest day
+    app.py              the Streamlit app
+    make_figures.py     the charts above
+    notebooks/          01 to 03 Portugal (REN and OMIE, with SQL and a regression), 04 and 05 Europe, 06 checks
 
-To download new data you need a free ENTSO-E API token, saved in a file called `entsoe_token.txt`. That file is in `.gitignore`, so it never goes to GitHub.
-
-## Author
+To run the app, install `requirements.txt` and use `streamlit run app.py`. To download data you need a free ENTSO-E token in `entsoe_token.txt`.
 
 José Sá Nunes. Personal project using public data. Views are my own.
