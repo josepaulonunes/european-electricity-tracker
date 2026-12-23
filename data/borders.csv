@@ -14,7 +14,7 @@ Spain / France,2022,27.3
 Spain / France,2023,34.3
 Spain / France,2024,34.9
 Spain / France,2025,38.7
-Spain / France,2026,31.2
+Spain / France,2026,31.1
 France / Belgium,2019,60.5
 France / Belgium,2020,65.3
 France / Belgium,2021,59.8
@@ -70,7 +70,7 @@ Netherlands / Germany,2022,46.3
 Netherlands / Germany,2023,58.1
 Netherlands / Germany,2024,41.2
 Netherlands / Germany,2025,31.0
-Netherlands / Germany,2026,32.7
+Netherlands / Germany,2026,32.8
 Germany / Austria,2019,72.0
 Germany / Austria,2020,69.3
 Germany / Austria,2021,61.8
@@ -78,7 +78,7 @@ Germany / Austria,2022,40.9
 Germany / Austria,2023,46.8
 Germany / Austria,2024,28.5
 Germany / Austria,2025,22.6
-Germany / Austria,2026,16.9
+Germany / Austria,2026,17.0
 Germany / Switzerland,2019,22.9
 Germany / Switzerland,2020,24.5
 Germany / Switzerland,2021,12.4
@@ -95,7 +95,6 @@ Germany / Czechia,2023,52.2
 Germany / Czechia,2024,40.1
 Germany / Czechia,2025,32.9
 Germany / Czechia,2026,21.7
-Germany / Poland,2019,0.8
 Germany / Poland,2020,3.2
 Germany / Poland,2021,20.1
 Germany / Poland,2022,9.1
@@ -110,7 +109,7 @@ Germany / Denmark (West),2022,68.2
 Germany / Denmark (West),2023,67.0
 Germany / Denmark (West),2024,61.0
 Germany / Denmark (West),2025,55.6
-Germany / Denmark (West),2026,53.5
+Germany / Denmark (West),2026,53.7
 Austria / Switzerland,2019,25.4
 Austria / Switzerland,2020,30.0
 Austria / Switzerland,2021,14.2
@@ -134,7 +133,7 @@ Austria / Hungary,2022,48.7
 Austria / Hungary,2023,50.0
 Austria / Hungary,2024,34.0
 Austria / Hungary,2025,36.1
-Austria / Hungary,2026,30.0
+Austria / Hungary,2026,30.1
 Austria / Slovenia,2019,46.5
 Austria / Slovenia,2020,58.2
 Austria / Slovenia,2021,67.4
@@ -142,7 +141,7 @@ Austria / Slovenia,2022,52.1
 Austria / Slovenia,2023,56.7
 Austria / Slovenia,2024,42.3
 Austria / Slovenia,2025,41.4
-Austria / Slovenia,2026,35.9
+Austria / Slovenia,2026,36.0
 Austria / Italy (North),2019,14.0
 Austria / Italy (North),2020,39.0
 Austria / Italy (North),2021,25.1
@@ -174,7 +173,7 @@ Slovenia / Croatia,2022,73.1
 Slovenia / Croatia,2023,63.4
 Slovenia / Croatia,2024,54.5
 Slovenia / Croatia,2025,60.6
-Slovenia / Croatia,2026,52.9
+Slovenia / Croatia,2026,52.8
 Slovenia / Hungary,2019,18.2
 Slovenia / Hungary,2020,21.7
 Slovenia / Hungary,2021,32.3
@@ -182,7 +181,7 @@ Slovenia / Hungary,2022,46.3
 Slovenia / Hungary,2023,49.7
 Slovenia / Hungary,2024,32.5
 Slovenia / Hungary,2025,34.5
-Slovenia / Hungary,2026,29.3
+Slovenia / Hungary,2026,29.4
 Croatia / Hungary,2019,18.2
 Croatia / Hungary,2020,21.8
 Croatia / Hungary,2021,32.3
@@ -190,7 +189,7 @@ Croatia / Hungary,2022,47.8
 Croatia / Hungary,2023,53.1
 Croatia / Hungary,2024,34.1
 Croatia / Hungary,2025,39.1
-Croatia / Hungary,2026,33.0
+Croatia / Hungary,2026,33.1
 Czechia / Slovakia,2019,89.3
 Czechia / Slovakia,2020,95.4
 Czechia / Slovakia,2021,93.4
@@ -199,7 +198,6 @@ Czechia / Slovakia,2023,56.2
 Czechia / Slovakia,2024,39.1
 Czechia / Slovakia,2025,40.9
 Czechia / Slovakia,2026,32.9
-Czechia / Poland,2019,1.0
 Czechia / Poland,2020,5.0
 Czechia / Poland,2021,23.4
 Czechia / Poland,2022,12.6
@@ -207,7 +205,6 @@ Czechia / Poland,2023,26.1
 Czechia / Poland,2024,23.5
 Czechia / Poland,2025,33.8
 Czechia / Poland,2026,30.1
-Poland / Slovakia,2019,1.3
 Poland / Slovakia,2020,5.2
 Poland / Slovakia,2021,23.4
 Poland / Slovakia,2022,10.2
@@ -223,31 +220,19 @@ Slovakia / Hungary,2023,67.6
 Slovakia / Hungary,2024,50.2
 Slovakia / Hungary,2025,49.8
 Slovakia / Hungary,2026,39.7
-Hungary / Romania,2019,0.0
-Hungary / Romania,2020,0.1
-Hungary / Romania,2021,47.0
 Hungary / Romania,2022,66.6
 Hungary / Romania,2023,68.6
 Hungary / Romania,2024,55.0
 Hungary / Romania,2025,60.8
 Hungary / Romania,2026,55.5
-Romania / Bulgaria,2019,0.0
-Romania / Bulgaria,2020,0.2
-Romania / Bulgaria,2021,0.1
-Romania / Bulgaria,2022,81.2
 Romania / Bulgaria,2023,97.2
 Romania / Bulgaria,2024,94.8
 Romania / Bulgaria,2025,95.0
 Romania / Bulgaria,2026,73.0
-Bulgaria / Greece,2019,2.6
-Bulgaria / Greece,2020,1.3
-Bulgaria / Greece,2021,0.2
-Bulgaria / Greece,2022,52.0
 Bulgaria / Greece,2023,59.9
 Bulgaria / Greece,2024,74.7
 Bulgaria / Greece,2025,77.9
 Bulgaria / Greece,2026,61.5
-Poland / Lithuania,2019,3.4
 Poland / Lithuania,2020,22.2
 Poland / Lithuania,2021,36.8
 Poland / Lithuania,2022,26.1
@@ -262,7 +247,7 @@ Lithuania / Latvia,2022,96.5
 Lithuania / Latvia,2023,98.3
 Lithuania / Latvia,2024,99.3
 Lithuania / Latvia,2025,98.1
-Lithuania / Latvia,2026,90.3
+Lithuania / Latvia,2026,90.2
 Latvia / Estonia,2019,94.5
 Latvia / Estonia,2020,95.6
 Latvia / Estonia,2021,94.8
@@ -270,7 +255,7 @@ Latvia / Estonia,2022,75.3
 Latvia / Estonia,2023,93.2
 Latvia / Estonia,2024,97.3
 Latvia / Estonia,2025,80.4
-Latvia / Estonia,2026,58.8
+Latvia / Estonia,2026,58.7
 Estonia / Finland,2019,89.1
 Estonia / Finland,2020,68.2
 Estonia / Finland,2021,60.5
@@ -302,4 +287,4 @@ Sweden (Stockholm) / Denmark (West),2022,25.5
 Sweden (Stockholm) / Denmark (West),2023,20.7
 Sweden (Stockholm) / Denmark (West),2024,18.3
 Sweden (Stockholm) / Denmark (West),2025,8.5
-Sweden (Stockholm) / Denmark (West),2026,6.0
+Sweden (Stockholm) / Denmark (West),2026,5.9
