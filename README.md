@@ -12,8 +12,8 @@ I started this while working at ERSE, Portugal's energy regulator, where the sam
 
 ## What's in the app
 
-* **One day:** every market and every hour in one table of colours, plus a map, for any day since 2019.
-* **One country:** how the average day changed over the years, with the numbers of each year.
+* **One day:** every market and every hour in one table of colours, for any day since 2019.
+* **One country:** the latest prices hour by hour, how the average day changed over the years, and how wind and solar move the price.
 * **What changed:** any two years side by side, for negative hours, average price, the value of solar, the value of a battery and how often neighbours share the same price.
 
 ## What I found
