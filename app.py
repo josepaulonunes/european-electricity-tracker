@@ -176,18 +176,15 @@ with tab_country:
 
     # Average price by hour of the day, for the years the user picks
     st.subheader(f"The average day in {country}")
-    chosen = st.multiselect("Years", list(country_years.index), default=[country_years.index.min(), 2023, last_year])
+    chosen = st.multiselect("Years", list(country_years.index), default=[country_years.index.min(), last_year])
+    year_colours = [grey, "#b58fc7", "#5fa777", "#c94d2c", "#f6b354", "#7fb2e5", "#333333"]
     fig = go.Figure()
     for year in sorted(chosen):
         year_prices = prices.loc[prices.index.year == year, country]
         by_hour = year_prices.groupby(year_prices.index.hour).mean()
-        colour = grey
+        colour = year_colours[(year - 2019) % 7]
         if year == last_year:
             colour = blue
-        elif year == 2022:
-            colour = "#c94d2c"
-        elif year > 2022:
-            colour = "#7fb2e5"
         fig.add_scatter(x=by_hour.index, y=by_hour, name=str(year), mode="lines", line=dict(color=colour, width=3))
     fig.update_xaxes(dtick=3, ticksuffix=":00", showgrid=False)
     fig.update_yaxes(title="€ per MWh", gridcolor="#eee", rangemode="tozero")
@@ -199,20 +196,20 @@ with tab_country:
     st.dataframe(country_years.rename(columns={
         "average_price": "Average price (€/MWh)",
         "negative_hours": "Hours below zero",
-        "solar_capture_rate": "Solar capture rate (%)",
-        "battery_margin": "Battery margin (thousand €/MW)",
+        "price_gap": "Gap inside the day (€/MWh)",
+        "solar_capture_rate": "What solar earns (% of the average price)",
     }))
-    st.caption(f"{last_year} is the year so far, and its battery margin is at a yearly pace. "
-               "Empty means there is no complete solar data. The definitions are in About the data.")
+    st.caption(f"{last_year} is the year so far. The gap inside the day is the 4 most expensive hours against the "
+               "4 cheapest. Empty means there is no complete solar data.")
 
 # 3. What changed: two years compared in every market
 with tab_change:
     measures = {
         "Hours below zero": ["negative_hours", "Hours in the year"],
         "Average price": ["average_price", "€ per MWh"],
+        "Gap inside the day": ["price_gap", "€ per MWh between the 4 most expensive and the 4 cheapest hours"],
         "What solar earns": ["solar_capture_rate", "% of the average price"],
-        "What a battery earns": ["battery_margin", "Thousand € per MW per year"],
-        "Prices equal to the neighbour's": ["same_price", "% of the hours"],
+        "Same price as the neighbour": ["same_price", "% of the hours"],
     }
     measure = st.radio("Compare", list(measures), horizontal=True)
     col1, col2 = st.columns(2)
@@ -239,12 +236,11 @@ afternoon and the app picks them up a little later.
 **Hours below zero** counts hours whose average price is negative. Since October 2025 the market trades in
 15-minute blocks, which I average into hours, so the latest counts are a bit low.
 
-**Solar capture rate** is the average price solar plants receive, as a share of the normal average price.
-Below 100% means solar sells when power is cheap. It leaves out subsidies and contracts.
+**Gap inside the day** is the average of the 4 most expensive hours of each day minus the average of the 4 cheapest.
+The bigger it is, the more it pays to store power or to use it at another time.
 
-**Battery margin** is for a 1 MW battery with 4 hours of storage that buys in the 4 cheapest hours of each day and
-sells in the 4 most expensive, losing 15% of the energy. It ignores the order of the hours, grid fees, wear and the
-cost of the battery, so read it as a ceiling and not as a business case.
+**What solar earns** is the average price solar plants receive, as a share of the normal average price (the solar
+capture rate). Below 100% means solar sells when power is cheap. It leaves out subsidies and contracts.
 
 **Market zones.** Italy, Denmark, Sweden and Norway have several, and I show one of each: Northern Italy, Western
 Denmark, Stockholm and Oslo. Germany includes Luxembourg. Prices in local currency are left out: Poland before

@@ -8,13 +8,13 @@ Hourly day-ahead electricity prices for 26 European markets since 2019, updated 
 
 ## Why I built this
 
-I started this while working at ERSE, Portugal's energy regulator, where the same topics kept coming up: negative prices, solar losing value, batteries. I wanted to see how big these effects really are across Europe, using public data and my own code.
+I started this while working at ERSE, Portugal's energy regulator, where the same topics kept coming up: negative prices, solar losing value, prices that swing more and more inside the day. I wanted to see how big these effects really are across Europe, using public data and my own code.
 
 ## What's in the app
 
 * **One day:** every market and every hour in one table of colours, for any day since 2019.
 * **One country:** the latest prices hour by hour, how the average day changed over the years, and how wind and solar move the price.
-* **What changed:** any two years side by side, for negative hours, average price, the value of solar, the value of a battery and how often neighbours share the same price.
+* **What changed:** any two years side by side, for negative hours, average price, the gap between cheap and expensive hours, the value of solar and how often neighbours share the same price.
 
 ## What I found
 
@@ -53,7 +53,7 @@ The notebooks show how the project grew. 01 to 04 are the first version, only ab
 ## Limits
 
 * Since October 2025 the market uses 15-minute prices. I average them into hours, so the latest negative hours are a bit undercounted, and two neighbours share a price a bit less often than before. Most of that fall came earlier: it was already 34% in 2024.
-* The battery is 1 MW with 4 hours of storage. It buys in the 4 cheapest hours of the day and sells in the 4 most expensive, losing 15% of the energy, and stays idle when that would lose money. It ignores the order of the hours, grid fees, wear and the cost of the battery, so the number is a ceiling.
+* The gap inside the day is the average of the 4 most expensive hours minus the average of the 4 cheapest. It uses wholesale prices, before grid fees and taxes.
 * The solar capture rate uses market prices only, without subsidies or contracts.
 
 ## Run it yourself

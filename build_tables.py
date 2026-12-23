@@ -38,7 +38,7 @@ latest = latest.groupby(latest.index.hour).mean()[list(zones)].rename(columns=zo
 latest.insert(0, "date", last_day)
 latest.to_csv("data/latest_day.csv", index_label="country", float_format="%.1f")
 
-# 2. One row per country and year: average price, negative hours, solar capture rate and battery margin
+# 2. One row per country and year: average price, negative hours, gap inside the day and solar capture rate
 rows = []
 for zone in zones:
     for year in range(2019, prices.index.year.max() + 1):
@@ -49,15 +49,12 @@ for zone in zones:
         if len(price) < 0.95 * len(all_hours):
             continue
 
-        # Battery of 1 MW and 4 MWh: buys the 4 cheapest hours of each day and sells the 4 most expensive,
-        # losing 15% of the energy. If the day would lose money, it stays idle.
+        # Gap inside the day: average of the 4 most expensive hours minus average of the 4 cheapest
         ordered = price.sort_values()
         day = ordered.index.strftime("%Y-%m-%d")
-        cost = ordered.groupby(day).head(4)
-        cost = cost.groupby(cost.index.strftime("%Y-%m-%d")).sum()
-        revenue = ordered.groupby(day).tail(4) * 0.85
-        revenue = revenue.groupby(revenue.index.strftime("%Y-%m-%d")).sum()
-        margin = (revenue - cost).clip(lower=0).mean() * 365 / 1000
+        cheap = ordered.groupby(day).head(4).mean()
+        expensive = ordered.groupby(day).tail(4).mean()
+        gap = expensive - cheap
 
         # Solar capture rate: price received by solar as % of the average price
         # (only for years with solar data almost every day)
@@ -73,8 +70,8 @@ for zone in zones:
             "year": year,
             "average_price": round(price.mean(), 1),
             "negative_hours": (price < 0).sum(),
+            "price_gap": gap,
             "solar_capture_rate": capture,
-            "battery_margin": margin,
         })
 pd.DataFrame(rows).round(1).to_csv("data/yearly.csv", index=False)
 
