@@ -6,7 +6,7 @@ from entsoe import EntsoePandasClient
 token = os.environ.get("ENTSOE_TOKEN")
 if token is None:
     token = open("entsoe_token.txt").read().strip()
-client = EntsoePandasClient(api_key=token, timeout=60)
+client = EntsoePandasClient(api_key=token, timeout=30, retry_count=2, retry_delay=5)
 
 # Zones with prices and zones with production
 price_zones = ["PT", "ES", "FR", "BE", "NL", "DE_LU", "AT", "CH", "IT_NORD", "PL", "CZ", "SK", "HU",
@@ -20,10 +20,9 @@ production = pd.read_csv("data/europe_production.csv", index_col="time_utc")
 prices.index = pd.to_datetime(prices.index, utc=True)
 production.index = pd.to_datetime(production.index, utc=True)
 
-# Download again from 3 days before the last saved day, to fill any gaps
+# Download the prices again from 3 days before the last saved day, to fill any gaps
 today = pd.Timestamp.today(tz="Europe/Brussels").normalize()
 start_prices = prices.index.max().tz_convert("Europe/Brussels").normalize() - pd.Timedelta(days=3)
-start_production = production.index.max().tz_convert("Europe/Brussels").normalize() - pd.Timedelta(days=3)
 
 
 # Solar, wind and consumption of one zone between two dates, as hourly values in UTC
@@ -40,7 +39,7 @@ def download_production(zone, start, end):
     if "Solar" in generation.columns:
         table[zone + "_solar"] = generation["Solar"]
     if "Wind Onshore" in generation.columns:
-        table[zone + "_wind"] = generation["Wind Onshore"]
+        table[zone + "_wind"] = generation["Wind Onshore"].fillna(0)
     if "Wind Offshore" in generation.columns:
         table[zone + "_wind"] = table[zone + "_wind"] + generation["Wind Offshore"].fillna(0)
     table[zone + "_load"] = load["Actual Load"]
@@ -60,21 +59,27 @@ if len(columns) > 0:
     new_prices = pd.concat(columns, axis=1)
     prices = new_prices.combine_first(prices)[prices.columns]
 
-# 2. New solar, wind and consumption for every zone, until yesterday
-tables = []
+# Remove the first years of Poland, Romania and Bulgaria, which ENTSO-E has in local currency and not in euros
+prices.loc[prices.index < "2019-11-19 23:00+00:00", "PL"] = None
+prices.loc[prices.index < "2021-06-17 22:00+00:00", "RO"] = None
+prices.loc[prices.index < "2022-01-21 23:00+00:00", "BG"] = None
+
+# Save the prices now, so a slow download of the production doesn't lose them
+prices.index.name = "time_utc"
+prices.to_csv("data/europe_prices.csv", float_format="%.2f")
+print("Prices saved until", prices.index.max())
+
+# 2. New solar, wind and consumption, until yesterday, saving after each zone
 for zone in production_zones:
+    # Start 3 days before the last complete hour of this zone, or 60 days ago at most
+    columns = [zone + "_solar", zone + "_wind", zone + "_load"]
+    last_hour = production[columns].dropna().index.max().tz_convert("Europe/Brussels").normalize()
+    start = max(last_hour - pd.Timedelta(days=3), today - pd.Timedelta(days=60))
     try:
-        tables.append(download_production(zone, start_production, today))
+        table = download_production(zone, start, today)
+        production = table.combine_first(production)[production.columns]
+        production.index.name = "time_utc"
+        production.to_csv("data/europe_production.csv", float_format="%.0f")
         print(zone, "production done")
     except Exception as error:
         print(zone, "production failed:", error)
-if len(tables) > 0:
-    new_production = pd.concat(tables, axis=1)
-    production = new_production.combine_first(production)[production.columns]
-
-# Save the two files
-prices.index.name = "time_utc"
-production.index.name = "time_utc"
-prices.to_csv("data/europe_prices.csv", float_format="%.2f")
-production.to_csv("data/europe_production.csv", float_format="%.0f")
-print("Prices until", prices.index.max(), "| Production until", production.index.max())
