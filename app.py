@@ -15,20 +15,17 @@ for i, colour in enumerate(price_colours):
     price_scale.append([i / 8, colour])
     price_scale.append([(i + 1) / 8, colour])
 
-# Market zone, country name and country code for the map, from south-west to north-east
+# Market zones and their names, from south-west to north-east
 zones = {
-    "PT": ["Portugal", "PRT"], "ES": ["Spain", "ESP"], "FR": ["France", "FRA"],
-    "BE": ["Belgium", "BEL"], "NL": ["Netherlands", "NLD"], "IE_SEM": ["Ireland", "IRL"],
-    "DE_LU": ["Germany", "DEU"], "AT": ["Austria", "AUT"], "CH": ["Switzerland", "CHE"],
-    "IT_NORD": ["Italy (North)", "ITA"], "SI": ["Slovenia", "SVN"], "HR": ["Croatia", "HRV"],
-    "HU": ["Hungary", "HUN"], "SK": ["Slovakia", "SVK"], "CZ": ["Czechia", "CZE"],
-    "PL": ["Poland", "POL"], "RO": ["Romania", "ROU"], "BG": ["Bulgaria", "BGR"],
-    "GR": ["Greece", "GRC"], "DK_1": ["Denmark (West)", "DNK"], "NO_1": ["Norway (Oslo)", "NOR"],
-    "SE_3": ["Sweden (Stockholm)", "SWE"], "FI": ["Finland", "FIN"], "EE": ["Estonia", "EST"],
-    "LV": ["Latvia", "LVA"], "LT": ["Lithuania", "LTU"],
+    "PT": "Portugal", "ES": "Spain", "FR": "France", "BE": "Belgium", "NL": "Netherlands", "IE_SEM": "Ireland",
+    "DE_LU": "Germany", "AT": "Austria", "CH": "Switzerland", "IT_NORD": "Italy (North)", "SI": "Slovenia",
+    "HR": "Croatia", "HU": "Hungary", "SK": "Slovakia", "CZ": "Czechia", "PL": "Poland", "RO": "Romania",
+    "BG": "Bulgaria", "GR": "Greece", "DK_1": "Denmark (West)", "NO_1": "Norway (Oslo)",
+    "SE_3": "Sweden (Stockholm)", "FI": "Finland", "EE": "Estonia", "LV": "Latvia", "LT": "Lithuania",
 }
-names = {zone: zones[zone][0] for zone in zones}
-codes = {zones[zone][0]: zones[zone][1] for zone in zones}
+
+# Zones with good wind and solar data (ENTSO-E only has a small part of Dutch solar)
+solar_zones = ["PT", "ES", "FR", "DE_LU", "IT_NORD", "BE", "PL", "AT", "DK_1", "FI", "GR", "HU", "RO", "CZ"]
 
 
 # Read the data (kept in memory for one hour)
@@ -36,10 +33,12 @@ codes = {zones[zone][0]: zones[zone][1] for zone in zones}
 def load_data():
     prices = pd.read_csv("data/europe_prices.csv", index_col="time_utc")
     prices.index = pd.to_datetime(prices.index, utc=True).tz_convert("Europe/Brussels")
-    prices = prices[list(zones)].rename(columns=names)
+    prices = prices[list(zones)].rename(columns=zones)
+    production = pd.read_csv("data/europe_production.csv", index_col="time_utc")
+    production.index = pd.to_datetime(production.index, utc=True).tz_convert("Europe/Brussels")
     yearly = pd.read_csv("data/yearly.csv")
     borders = pd.read_csv("data/borders.csv")
-    return prices, yearly, borders
+    return prices, production, yearly, borders
 
 
 # Same simple look for every chart
@@ -69,7 +68,7 @@ def change_chart(table, first_year, last_year, unit):
     show_chart(fig, 90 + 24 * len(table))
 
 
-prices, yearly, borders = load_data()
+prices, production, yearly, borders = load_data()
 years = sorted(yearly["year"].unique(), reverse=True)
 
 # Latest day with prices for at least 20 markets (usually tomorrow)
@@ -86,9 +85,10 @@ if last_day < pd.Timestamp.today(tz="Europe/Brussels").date():
 
 tab_day, tab_country, tab_change, tab_about = st.tabs(["One day", "One country", "What changed", "About the data"])
 
-# 1. One day: every market and every hour in one table of colours, and a map for one hour
+# 1. One day: every market and every hour in one table of colours
 with tab_day:
-    day = st.date_input("Day", last_day, min_value=pd.Timestamp("2019-01-01").date(), max_value=last_day, format="DD/MM/YYYY")
+    day = st.date_input("Pick a date", last_day, min_value=pd.Timestamp("2019-01-01").date(), max_value=last_day,
+                        format="DD/MM/YYYY")
     day_prices = prices[prices.index.date == day]
     day_prices = day_prices.groupby(day_prices.index.hour).mean().dropna(axis=1, how="all")
 
@@ -114,29 +114,67 @@ with tab_day:
         fig.update_yaxes(autorange="reversed", showgrid=False, dtick=1)
         show_chart(fig, 760)
         st.caption("Each square is one hour, in Central European time. The number next to each country is its "
-                   "average for the day. For a very different picture, try 05/04/2026, Easter Sunday.")
+                   "average for the day.")
 
-        # Map for the hour the user picks
-        hour = st.slider("Hour on the map", 0, 23, 19, format="%d:00")
-        if hour in day_prices.index:
-            hour_prices = day_prices.loc[hour].dropna()
-            fig = go.Figure(go.Choropleth(
-                locations=[codes[country] for country in hour_prices.index], z=hour_prices, text=hour_prices.index,
-                zmin=-50, zmax=350, colorscale=price_scale, showscale=False, marker_line_color="white",
-                hovertemplate="%{text}<br>%{z:.0f} €/MWh<extra></extra>",
-            ))
-            fig.update_geos(scope="europe", projection_type="conic conformal",
-                            lonaxis_range=[-12, 32], lataxis_range=[35, 71],
-                            showframe=False, showcoastlines=False, showland=True, landcolor="#e6e8eb",
-                            countrycolor="white", bgcolor="white")
-            show_chart(fig, 620)
-
-# 2. One country: how the day changed over the years, and the numbers of each year
+# 2. One country: the latest day, what wind and solar do to the price, and how it changed over the years
 with tab_country:
-    country = st.selectbox("Country", list(codes), index=list(codes).index("Spain"))
+    country = st.selectbox("Country", list(zones.values()), index=1)
+    country_prices = prices[country].dropna()
     country_years = yearly[yearly["country"] == country].set_index("year").drop(columns="country")
     last_year = country_years.index.max()
 
+    # Latest day with prices, compared with the 30 days before
+    latest = country_prices.index[-1].date()
+    today = country_prices[country_prices.index.date == latest]
+    today = today.groupby(today.index.hour).mean()
+    month = country_prices[(country_prices.index.date < latest) &
+                           (country_prices.index.date >= latest - pd.Timedelta(days=30))]
+    month = month.groupby(month.index.hour).mean()
+    cheapest = [f"{hour}:00" for hour in sorted(today.nsmallest(3).index)]
+    dearest = [f"{hour}:00" for hour in sorted(today.nlargest(3).index)]
+
+    st.subheader(f"{country} on {latest.strftime('%d %B %Y')}")
+    st.write(f"The average is {today.mean():.0f} €/MWh, against {month.mean():.0f} €/MWh in the 30 days before. "
+             f"Cheapest hours: {', '.join(cheapest)}. Most expensive hours: {', '.join(dearest)}.")
+    fig = go.Figure()
+    fig.add_scatter(x=month.index, y=month, name="Average of the 30 days before", mode="lines",
+                    line=dict(color=grey, width=2))
+    fig.add_scatter(x=today.index, y=today, name=latest.strftime("%d %B"), mode="lines",
+                    line=dict(color=blue, width=3, shape="hvh"))
+    fig.update_xaxes(dtick=3, ticksuffix=":00", showgrid=False)
+    fig.update_yaxes(title="€ per MWh", gridcolor="#eee", rangemode="tozero")
+    fig.update_layout(hovermode="x unified")
+    show_chart(fig, 340)
+    st.caption("Wholesale prices in Central European time, before grid fees and taxes. 14:00 means from 14:00 to 15:00.")
+
+    # One dot per day in the last 12 months: share of wind and solar against the average price
+    # (only for the countries with enough data)
+    zone = [code for code in zones if zones[code] == country][0]
+    days = pd.DataFrame()
+    if zone in solar_zones:
+        energy = production[[zone + "_wind", zone + "_solar", zone + "_load"]].dropna().tail(24 * 365)
+        energy = energy.groupby(energy.index.date).sum()
+        days["share"] = (energy[zone + "_wind"] + energy[zone + "_solar"]) / energy[zone + "_load"] * 100
+        days["price"] = country_prices.groupby(country_prices.index.date).mean()
+        days = days.dropna().sort_values("share")
+
+    if len(days) >= 300:
+        st.subheader("Why some days are cheap")
+        quarter = len(days) // 4
+        st.write(f"In the quarter of days with the least wind and solar, power cost {days['price'].head(quarter).mean():.0f} €/MWh "
+                 f"on average. In the quarter with the most, it cost {days['price'].tail(quarter).mean():.0f} €/MWh.")
+        fig = go.Figure(go.Scatter(
+            x=days["share"], y=days["price"], mode="markers", text=[day.strftime("%d %B %Y") for day in days.index],
+            marker=dict(color=blue, size=7, opacity=0.5),
+            hovertemplate="%{text}<br>Wind and solar: %{x:.0f}%<br>%{y:.0f} €/MWh<extra></extra>",
+        ))
+        fig.update_xaxes(title="Wind and solar, % of consumption", gridcolor="#eee", zeroline=False)
+        fig.update_yaxes(title="Average price of the day, € per MWh", gridcolor="#eee")
+        show_chart(fig, 420)
+        st.caption("Each dot is one day of the last 12 months with data. Demand, gas prices and the neighbours also "
+                   "move the price, so this is a link and not the full explanation.")
+
+    # Average price by hour of the day, for the years the user picks
     st.subheader(f"The average day in {country}")
     chosen = st.multiselect("Years", list(country_years.index), default=[country_years.index.min(), 2023, last_year])
     fig = go.Figure()
