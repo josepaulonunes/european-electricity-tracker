@@ -2,7 +2,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-st.set_page_config(page_title="European electricity prices", layout="wide")
+st.set_page_config(page_title="Electricity prices in Europe", layout="wide")
 
 # Colours: one step for every 50 €/MWh, and blue only for prices below zero
 price_colours = ["#3f7cc4", "#fdf4d3", "#fbdd8f", "#f6b354", "#e67f3c", "#c94d2c", "#972820", "#5a1014"]
@@ -75,7 +75,7 @@ recent = prices.tail(24 * 10)
 markets_per_day = (recent.groupby(recent.index.date).count() >= 20).sum(axis=1)
 last_day = markets_per_day[markets_per_day >= 15].index.max()
 
-st.title("European electricity prices")
+st.title("Electricity prices in Europe")
 st.write("What power costs in 26 markets, hour by hour, since 2019.")
 
 # Say it clearly when the daily update is late
@@ -198,8 +198,8 @@ with tab_country:
         "price_gap": "Gap inside the day (€/MWh)",
         "solar_capture_rate": "What solar earns (% of the average price)",
     }))
-    st.caption(f"{last_year} is the year so far. The gap inside the day is the 4 most expensive hours against the "
-               "4 cheapest. Empty means there is no complete solar data.")
+    st.caption("The latest year may not be complete yet. The gap inside the day is the 4 most expensive hours against "
+               "the 4 cheapest. Empty means there is no complete solar data.")
 
 # 3. What changed: two years compared in every market
 with tab_change:
@@ -219,7 +219,7 @@ with tab_change:
         st.info("Pick two different years.")
     else:
         change_chart(yearly.pivot(index="country", columns="year", values=column), first_year, last_year, unit)
-        st.caption(f"{years[0]} is the year so far. Markets without data for both years are left out.")
+        st.caption("The latest year may not be complete yet. Markets without data for both years are left out.")
 
 # 4. Where the data comes from and what it can't tell
 with tab_about:

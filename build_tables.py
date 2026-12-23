@@ -35,8 +35,8 @@ for zone in zones:
         all_hours = prices.loc[prices.index.year == year, zone]
         price = all_hours.dropna()
 
-        # Skip years with too many missing prices
-        if len(price) < 0.95 * len(all_hours):
+        # Skip years with too many missing prices, and a new year until it has 3 months
+        if len(price) < 0.95 * len(all_hours) or len(all_hours) < 24 * 90:
             continue
 
         # Gap inside the day: average of the 4 most expensive hours minus average of the 4 cheapest
