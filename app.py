@@ -71,10 +71,10 @@ def change_chart(table, first_year, last_year, unit):
 prices, production, yearly, borders = load_data()
 years = sorted(yearly["year"].unique(), reverse=True)
 
-# Latest day with prices for at least 20 markets (usually tomorrow)
+# Latest day with prices for at least 15 markets (usually tomorrow)
 recent = prices.tail(24 * 10)
 markets_per_day = (recent.groupby(recent.index.date).count() >= 20).sum(axis=1)
-last_day = markets_per_day[markets_per_day >= 20].index.max()
+last_day = markets_per_day[markets_per_day >= 15].index.max()
 
 st.title("European electricity prices")
 st.write("What power costs in 26 markets, hour by hour, since 2019.")

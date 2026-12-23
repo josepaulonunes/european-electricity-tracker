@@ -28,11 +28,11 @@ production = pd.read_csv("data/europe_production.csv", index_col="time_utc")
 prices.index = pd.to_datetime(prices.index, utc=True).tz_convert("Europe/Brussels")
 production.index = pd.to_datetime(production.index, utc=True).tz_convert("Europe/Brussels")
 
-# 1. Prices of the latest day with at least 20 markets, one row per country (the table on my site reads this file)
+# 1. Prices of the latest day with at least 15 markets, one row per country (the table on my site reads this file)
 recent = prices.tail(24 * 10)
 recent_days = recent.index.strftime("%Y-%m-%d")
 markets_per_day = (recent.groupby(recent_days).count() >= 20).sum(axis=1)
-last_day = markets_per_day[markets_per_day >= 20].index.max()
+last_day = markets_per_day[markets_per_day >= 15].index.max()
 latest = recent[recent_days == last_day]
 latest = latest.groupby(latest.index.hour).mean()[list(zones)].rename(columns=zones).T
 latest.insert(0, "date", last_day)
