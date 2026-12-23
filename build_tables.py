@@ -12,16 +12,6 @@ zones = {
 # Zones with good solar data (ENTSO-E only has a small part of Dutch solar)
 solar_zones = ["PT", "ES", "FR", "DE_LU", "IT_NORD", "BE", "PL", "AT", "DK_1", "FI", "GR", "HU", "RO", "CZ"]
 
-# Neighbours connected by land or by a cable
-borders = [
-    ("PT", "ES"), ("ES", "FR"), ("FR", "BE"), ("FR", "DE_LU"), ("FR", "CH"), ("FR", "IT_NORD"),
-    ("BE", "NL"), ("BE", "DE_LU"), ("NL", "DE_LU"), ("DE_LU", "AT"), ("DE_LU", "CH"), ("DE_LU", "CZ"),
-    ("DE_LU", "PL"), ("DE_LU", "DK_1"), ("AT", "CH"), ("AT", "CZ"), ("AT", "HU"), ("AT", "SI"),
-    ("AT", "IT_NORD"), ("CH", "IT_NORD"), ("IT_NORD", "SI"), ("SI", "HR"), ("SI", "HU"), ("HR", "HU"),
-    ("CZ", "SK"), ("CZ", "PL"), ("PL", "SK"), ("SK", "HU"), ("HU", "RO"), ("RO", "BG"), ("BG", "GR"),
-    ("PL", "LT"), ("LT", "LV"), ("LV", "EE"), ("EE", "FI"), ("FI", "SE_3"), ("SE_3", "NO_1"), ("SE_3", "DK_1"),
-]
-
 # Read the hourly data and move it to Central European time, the time of the market
 prices = pd.read_csv("data/europe_prices.csv", index_col="time_utc")
 production = pd.read_csv("data/europe_production.csv", index_col="time_utc")
@@ -74,20 +64,5 @@ for zone in zones:
             "solar_capture_rate": capture,
         })
 pd.DataFrame(rows).round(1).to_csv("data/yearly.csv", index=False)
-
-# 3. Share of hours in which two neighbours had almost the same price (less than 1 €/MWh apart)
-rows = []
-for a, b in borders:
-    gap = (prices[a] - prices[b]).abs().dropna()
-    for year in range(2019, prices.index.year.max() + 1):
-        gap_year = gap[gap.index.year == year]
-        if len(gap_year) < 0.95 * (prices.index.year == year).sum():
-            continue
-        rows.append({
-            "border": zones[a] + " / " + zones[b],
-            "year": year,
-            "same_price": round((gap_year < 1).mean() * 100, 1),
-        })
-pd.DataFrame(rows).to_csv("data/borders.csv", index=False)
 
 print("Tables ready, latest day:", last_day)

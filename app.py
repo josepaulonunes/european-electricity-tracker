@@ -37,8 +37,7 @@ def load_data():
     production = pd.read_csv("data/europe_production.csv", index_col="time_utc")
     production.index = pd.to_datetime(production.index, utc=True).tz_convert("Europe/Brussels")
     yearly = pd.read_csv("data/yearly.csv")
-    borders = pd.read_csv("data/borders.csv")
-    return prices, production, yearly, borders
+    return prices, production, yearly
 
 
 # Same simple look for every chart
@@ -68,7 +67,7 @@ def change_chart(table, first_year, last_year, unit):
     show_chart(fig, 90 + 24 * len(table))
 
 
-prices, production, yearly, borders = load_data()
+prices, production, yearly = load_data()
 years = sorted(yearly["year"].unique(), reverse=True)
 
 # Latest day with prices for at least 15 markets (usually tomorrow)
@@ -209,7 +208,6 @@ with tab_change:
         "Average price": ["average_price", "€ per MWh"],
         "Gap inside the day": ["price_gap", "€ per MWh between the 4 most expensive and the 4 cheapest hours"],
         "What solar earns": ["solar_capture_rate", "% of the average price"],
-        "Same price as the neighbour": ["same_price", "% of the hours"],
     }
     measure = st.radio("Compare", list(measures), horizontal=True)
     col1, col2 = st.columns(2)
@@ -219,10 +217,6 @@ with tab_change:
 
     if first_year == last_year:
         st.info("Pick two different years.")
-    elif column == "same_price":
-        change_chart(borders.pivot(index="border", columns="year", values=column), first_year, last_year, unit)
-        st.caption("Share of hours in which two neighbours were less than 1 €/MWh apart. When the cables between "
-                   "them are full, the prices split.")
     else:
         change_chart(yearly.pivot(index="country", columns="year", values=column), first_year, last_year, unit)
         st.caption(f"{years[0]} is the year so far. Markets without data for both years are left out.")
@@ -233,8 +227,8 @@ with tab_about:
 **Prices** are day-ahead prices from the ENTSO-E Transparency Platform. Tomorrow's prices come out in the early
 afternoon and the app picks them up a little later.
 
-**Hours below zero** counts hours whose average price is negative. Since October 2025 the market trades in
-15-minute blocks, which I average into hours, so the latest counts are a bit low.
+**Hours below zero** counts hours whose average price is negative. Many of them are only a few cents below zero.
+Since October 2025 the market trades in 15-minute blocks, which I average into hours.
 
 **Gap inside the day** is the average of the 4 most expensive hours of each day minus the average of the 4 cheapest.
 The bigger it is, the more it pays to store power or to use it at another time.
